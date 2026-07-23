@@ -1,0 +1,4 @@
+interface:
+  display_name: "采购归档"
+  short_description: "识别采购订单截图并快速查重、写入飞书采购中心和归档发票"
+  default_prompt: "Use $procurement-archive to 识别这张采购订单截图，查重后归档到采购管理中心。"

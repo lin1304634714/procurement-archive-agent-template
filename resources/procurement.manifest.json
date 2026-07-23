@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "base": {
+    "title": "采购归档管理中心",
+    "table": {
+      "name": "采购记录",
+      "fields": [
+        { "name": "采购物品", "type": "text", "description": "一条记录对应一个采购物品" },
+        { "name": "数量", "type": "number", "style": { "type": "plain", "precision": 0, "percentage": false, "thousands_separator": true } },
+        { "name": "参考购买链接", "type": "text", "style": { "type": "plain" } },
+        { "name": "备注", "type": "text" },
+        { "name": "购买负责人", "type": "user", "multiple": false },
+        { "name": "采购主题", "type": "text", "description": "本次采购的简短主题" },
+        { "name": "型号规格", "type": "text" },
+        { "name": "单价", "type": "number", "style": { "type": "currency", "precision": 2, "currency_code": "CNY" } },
+        { "name": "实付金额", "type": "number", "style": { "type": "currency", "precision": 2, "currency_code": "CNY" } },
+        { "name": "运费", "type": "number", "style": { "type": "currency", "precision": 2, "currency_code": "CNY" } },
+        { "name": "供应商/平台", "type": "text" },
+        { "name": "订单号", "type": "text" },
+        { "name": "购买链接", "type": "text", "style": { "type": "url" } },
+        { "name": "采购批次", "type": "text", "description": "同一次购物车或同一张发票使用相同批次" },
+        { "name": "所属项目", "type": "text" },
+        { "name": "申请原因", "type": "text" },
+        {
+          "name": "紧急程度",
+          "type": "select",
+          "multiple": false,
+          "options": [
+            { "name": "普通", "hue": "Blue", "lightness": "Lighter" },
+            { "name": "紧急", "hue": "Red", "lightness": "Light" }
+          ]
+        },
+        {
+          "name": "采购状态",
+          "type": "select",
+          "multiple": false,
+          "options": [
+            { "name": "待购买", "hue": "Blue", "lightness": "Lighter" },
+            { "name": "已购买", "hue": "Purple", "lightness": "Lighter" },
+            { "name": "已完成", "hue": "Green", "lightness": "Light" },
+            { "name": "已取消", "hue": "Gray", "lightness": "Light" }
+          ]
+        },
+        { "name": "下单日期", "type": "datetime", "style": { "format": "yyyy-MM-dd HH:mm" } },
+        { "name": "期望到货日", "type": "datetime", "style": { "format": "yyyy-MM-dd" } },
+        { "name": "收货日期", "type": "datetime", "style": { "format": "yyyy-MM-dd" } },
+        { "name": "收货确认", "type": "checkbox" },
+        {
+          "name": "发票状态",
+          "type": "select",
+          "multiple": false,
+          "options": [
+            { "name": "未申请", "hue": "Gray", "lightness": "Lighter" },
+            { "name": "待开票", "hue": "Orange", "lightness": "Lighter" },
+            { "name": "已上传", "hue": "Green", "lightness": "Light" },
+            { "name": "无需发票", "hue": "Blue", "lightness": "Lighter" },
+            { "name": "异常", "hue": "Red", "lightness": "Light" }
+          ]
+        },
+        { "name": "发票号码", "type": "text" },
+        { "name": "发票金额", "type": "number", "style": { "type": "currency", "precision": 2, "currency_code": "CNY" } },
+        { "name": "开票日期", "type": "datetime", "style": { "format": "yyyy-MM-dd" } },
+        { "name": "发票附件", "type": "attachment" },
+        { "name": "核销批次", "type": "select", "multiple": false },
+        {
+          "name": "采购编号",
+          "type": "auto_number",
+          "style": {
+            "rules": [
+              { "type": "text", "text": "PO-" },
+              { "type": "created_time", "date_format": "yyyyMM" },
+              { "type": "incremental_number", "length": 4 }
+            ]
+          }
+        },
+        { "name": "创建人", "type": "created_by" },
+        { "name": "创建时间", "type": "created_at", "style": { "format": "yyyy-MM-dd HH:mm" } },
+        { "name": "最后更新", "type": "updated_at", "style": { "format": "yyyy-MM-dd HH:mm" } },
+        { "name": "归档月份", "type": "formula", "expression": "IF(ISBLANK([开票日期]),\"\",TEXT([开票日期],\"YYYY-MM\"))" },
+        { "name": "资料完整性", "type": "formula", "expression": "IF([采购状态]=\"已取消\",\"已取消\",IF(AND([收货确认],OR([发票状态]=\"已上传\",[发票状态]=\"无需发票\")),\"可归档\",IF(NOT([收货确认]),\"待收货\",\"待发票\")))" }
+      ]
+    },
+    "view": {
+      "name": "采购管理",
+      "type": "grid",
+      "group": ["采购状态", "核销批次"],
+      "visibleFields": [
+        "采购主题",
+        "采购编号",
+        "采购状态",
+        "采购物品",
+        "型号规格",
+        "数量",
+        "实付金额",
+        "供应商/平台",
+        "订单号",
+        "购买负责人",
+        "发票状态",
+        "核销批次",
+        "资料完整性"
+      ]
+    },
+    "form": {
+      "name": "发起采购",
+      "description": "填写商品名称、数量和采购链接，补充备注并指定采购负责人。提交后自动进入待购买。",
+      "questions": [
+        { "field": "采购物品", "title": "商品名称", "description": "请填写要采购的商品名称", "required": true },
+        { "field": "数量", "title": "数量", "description": "请填写采购数量", "required": true },
+        { "field": "参考购买链接", "title": "采购链接", "description": "请粘贴淘宝、天猫、京东或供应商商品页链接", "required": true },
+        { "field": "备注", "title": "备注", "description": "补充采购用途、规格或其他说明", "required": false },
+        { "field": "购买负责人", "title": "采购负责人", "description": "请选择负责跟进并完成采购的人", "required": true }
+      ]
+    },
+    "workflow": {
+      "title": "新采购自动归整并提醒负责人",
+      "status": "enabled"
+    }
+  },
+  "drive": {
+    "folders": [
+      { "key": "invoiceArchive", "name": "发票归档" },
+      { "key": "acceptanceArchive", "name": "验收单" }
+    ]
+  }
+}

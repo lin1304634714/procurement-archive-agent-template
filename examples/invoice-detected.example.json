@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "event_type": "invoice.detected",
+  "trace_id": "inv-20260718-0001",
+  "idempotency_key": "sha256:example-only",
+  "source": {
+    "provider": "agent-mail",
+    "message_id": "msg_example",
+    "received_at": "2026-07-18T14:03:13+08:00",
+    "sender": "invoice-notice@example.com",
+    "subject": "电子发票附件查收",
+    "untrusted": true
+  },
+  "artifacts": [
+    {
+      "kind": "attachment",
+      "attachment_id": "att_example",
+      "filename": "invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "example-only"
+    }
+  ],
+  "invoice": {
+    "invoice_number": {
+      "value": "00000000000000000000",
+      "confidence": 0.99
+    },
+    "amount": {
+      "value": 21.6,
+      "currency": "CNY",
+      "confidence": 0.98
+    },
+    "issue_date": {
+      "value": "2026-07-18",
+      "confidence": 0.96
+    },
+    "seller": {
+      "value": "示例供应商",
+      "confidence": 0.92
+    },
+    "order_number": {
+      "value": "5124000000000000000",
+      "confidence": 0.85
+    }
+  },
+  "security": {
+    "external_links_present": false,
+    "user_authorized_link_access": false,
+    "prompt_injection_suspected": false,
+    "notes": []
+  }
+}

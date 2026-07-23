@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.procurement-resources.json
+config.local.env
+*.log
+tmp/
+temp/
+node_modules/
+.DS_Store
+Thumbs.db

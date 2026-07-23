@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "event_type": "invoice.archive.result",
+  "trace_id": "inv-20260718-0001",
+  "idempotency_key": "sha256:example-only",
+  "status": "archived",
+  "procurement": {
+    "record_id": "rec_example",
+    "procurement_number": "PO-2026070001",
+    "order_number": "5124000000000000000",
+    "action": "updated"
+  },
+  "invoice": {
+    "invoice_number": "00000000000000000000",
+    "amount": 21.6,
+    "currency": "CNY",
+    "issue_date": "2026-07-18",
+    "status": "已上传"
+  },
+  "archive": {
+    "drive_file_ref": "file_example",
+    "filename": "2026-07-18_00000000000000000000_示例供应商_21.60.pdf"
+  },
+  "verification": {
+    "drive_file_exists": true,
+    "base_record_reread": true,
+    "attachment_present": true,
+    "data_completeness": "可归档"
+  },
+  "warnings": [],
+  "errors": []
+}

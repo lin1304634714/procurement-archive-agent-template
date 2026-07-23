@@ -1,0 +1,15 @@
+{
+  "name": "procurement-archive-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "doctor:lark": "node scripts/bootstrap-lark.mjs --check",
+    "setup:lark": "node scripts/bootstrap-lark.mjs --apply",
+    "check:public": "node scripts/check-public-safety.mjs",
+    "test": "node --check scripts/bootstrap-lark.mjs && node --check scripts/check-public-safety.mjs && npm run check:public"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
