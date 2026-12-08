@@ -28,9 +28,13 @@ if (argv.has("--check") && argv.has("--apply")) {
 }
 
 const apply = argv.has("--apply");
-const windowsCliScript = process.env.APPDATA
-  ? resolve(process.env.APPDATA, "npm", "node_modules", "@larksuite", "cli", "scripts", "run.js")
-  : "";
+const larkCliCandidates = [
+  process.env.APPDATA
+    ? resolve(process.env.APPDATA, "npm", "node_modules", "@larksuite", "cli", "scripts", "run.js")
+    : "",
+  resolve(dirname(process.execPath), "node_modules", "@larksuite", "cli", "scripts", "run.js")
+].filter(Boolean);
+const windowsCliScript = larkCliCandidates.find((candidate) => existsSync(candidate)) || "";
 const larkExecutable = process.platform === "win32" && windowsCliScript && existsSync(windowsCliScript)
   ? process.execPath
   : "lark-cli";
